@@ -431,7 +431,9 @@ static void mbox_timer_handler(struct timer_list *t)
 static void mbox_timer_handler(unsigned long arg)
 #endif
 {
-#if KERNEL_VERSION(4, 15, 0) <= LINUX_VERSION_CODE
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 14, 0)
+	struct qdma_mbox *mbox = timer_container_of(mbox, t, timer);
+#elif KERNEL_VERSION(4, 15, 0) <= LINUX_VERSION_CODE
 	struct qdma_mbox *mbox = from_timer(mbox, t, timer);
 #else
 	struct qdma_mbox *mbox = (struct qdma_mbox *)arg;
